@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dijklab.dev</title>
+<meta name="description" content="Een geheim lab, gebouwd in een Hollandse dijk.">
+<meta name="theme-color" content="#0a2236">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><div class="wrap">
+  <span class="brand">
+    <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect width="16" height="16" fill="#0a2236"/><rect y="5" width="16" height="3" fill="#2b86c9"/><rect y="8" width="16" height="2" fill="#3b3d4a"/><rect y="10" width="16" height="6" fill="#4f9e43"/><rect x="3" y="11" width="10" height="5" fill="#a7adb5"/><rect x="4" y="12" width="2" height="2" fill="#5ff7ff"/><rect x="10" y="12" width="2" height="2" fill="#ffe08a"/><rect x="7" y="13" width="2" height="3" fill="#3d5f88"/></svg>
+    <span>dijk<b>lab</b>.dev</span>
+  </span>
+</div></header>
+
+<main><div class="wrap">
+  <div class="stage">
+    <canvas id="scene" width="480" height="256" role="img" aria-label="Pixelscène van een geheim lab dat in een dijk is gebouwd, met zee, een parkeerplaats, rondlopende medewerkers, een molen en weer dat met de seizoenen meebeweegt."></canvas>
+  </div>
+  <div class="under">
+    <p class="secret" data-en="What happens here, stays behind the dike.">Wat hier gebeurt, blijft achter de dijk.</p>
+    <p class="swipe" data-en="Swipe sideways to look around.">Veeg opzij om rond te kijken.</p>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <span data-en="dijklab.dev · built below sea level">dijklab.dev · gebouwd onder zeeniveau</span>
+  <span>Psst: <kbd>↑ ↑ ↓ ↓ ← → ← → B A</kbd></span>
+</div></footer>
+
+<script src="scene.js"></script>
+</body>
+</html>
