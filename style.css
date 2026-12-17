@@ -3,7 +3,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1440px;margin:0 auto;padding:0 20px}
 header{background:var(--deep);border-bottom:4px solid #000}
-header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;position:relative}
 .brand{display:flex;align-items:center;gap:12px;font-family:"Press Start 2P",monospace;font-size:15px}
 .brand svg{width:32px;height:32px}
 .brand b{color:var(--grass);font-weight:400}
@@ -18,3 +18,27 @@ main{padding:24px 0 0}
 footer{margin-top:48px;background:var(--deep);border-top:4px solid #000;padding:20px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:15px}
 kbd{font:12px "Press Start 2P",monospace;color:var(--ink)}
+.loginbtn{font:11px/1 "Press Start 2P",monospace;min-height:44px;padding:0 14px;background:#ff6b4a;color:#fff;border:3px solid #000;box-shadow:0 4px 0 #000;cursor:pointer}
+.loginbtn:hover{background:#ff8466}.loginbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.toast{position:absolute;right:20px;top:calc(100% + 10px);z-index:5;margin:0;max-width:min(320px,calc(100vw - 40px));background:#fffdf5;color:#1b1b2a;border:3px solid #000;box-shadow:0 4px 0 #000;padding:10px 14px;font:600 16px/1.35 "Pixelify Sans",system-ui,sans-serif}
+.toast::before{content:"";position:absolute;right:28px;top:-9px;width:12px;height:12px;background:#fffdf5;border-left:3px solid #000;border-top:3px solid #000;transform:rotate(45deg)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+dialog{width:min(420px,92vw);background:var(--deep);color:var(--ink);border:4px solid #000;box-shadow:0 8px 0 #000;padding:22px 22px 18px;font:17px/1.5 "Pixelify Sans",system-ui,sans-serif}
+dialog::backdrop{background:rgba(5,10,25,.65)}
+dialog h2{font:400 14px/1.5 "Press Start 2P",monospace;margin:0 30px 16px 0}
+.lclose{position:absolute;right:8px;top:6px;width:44px;height:44px;background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer}
+dialog label{display:block;margin:0 0 12px;color:var(--soft)}
+dialog input{display:block;width:100%;margin-top:4px;font:16px "Pixelify Sans",system-ui,sans-serif;padding:10px;background:#f4f1e6;color:#14212c;border:3px solid #000}
+.lgo{font:11px/1 "Press Start 2P",monospace;min-height:44px;padding:0 16px;background:#5fae4e;color:#0b2410;border:3px solid #000;box-shadow:0 4px 0 #000;cursor:pointer}
+.lgo.static{margin-top:4px}.lgo:disabled{opacity:.5;cursor:not-allowed}
+.run{position:relative;height:110px;margin-top:4px}.run .lgo{position:absolute;left:0;top:0;transition:left .15s,top .15s}
+.lmsg{min-height:1.5em;margin:12px 0 0;color:var(--soft)}.lmsg.err{color:#ff8a7a}
+.rules{margin:12px 0 0;padding-left:20px;color:#ffd23f}
+.bar{height:18px;border:3px solid #000;background:#1d4d2a}.bar span{display:block;height:100%;width:0;background:#5cff7a;transition:width .8s}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.grid button{aspect-ratio:1;font:16px "Press Start 2P",monospace;background:#143b5a;color:var(--ink);border:3px solid #000;cursor:pointer}
+.big{font:400 16px/1.5 "Press Start 2P",monospace;color:#5cff7a;margin:0}
+@media(max-width:520px){.loginbtn{font-size:9px;padding:0 10px}.toast{right:14px}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.run .lgo,.bar span{transition:none}}
