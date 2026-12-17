@@ -11,7 +11,7 @@ Een statische site zonder build-stap: `index.html`, `style.css` en `scene.js`. D
 - Auto's rijden de parkeerplaats op en af, medewerkers lopen in en uit, gaan pauzeren en roepen dingen.
 - Boven het lab ploppen cryptische ideeën op, en elke 2 minuten wordt er gecompileerd.
 - De vlag op de dijk wisselt tussen Nederlands en Engels.
-- Er zit een paasei in: de toetsencode ← → ← → A B (vuurwerk).
+- Er zit een paasei in: de toetsencode ← → ← → A B, of op mobiel 3x tikken op de zon of maan (vuurwerk).
 
 ## Lokaal bekijken
 

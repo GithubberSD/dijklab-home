@@ -45,7 +45,7 @@ const gulls=[...Array(3)].map(()=>({x:rnd(0,W),y:rnd(24,50),v:rnd(.2,.35),p:rnd(
 const lamps=[20,84,148,212,276,340,404,468];
 const reeds=[...Array(24)].map(()=>rnd(0,W)|0);
 const parts=[],bubbles=[],people=[],inside=[],dcars=[],rcars=[];
-let shipX=80,millA=0,millBoost=0,flash=0,bolt=null,compT=0,party=0,door=0,duckX=300,duckV=.07,skX=40,skV=.6,nextArrive=300,nextIdea=600,camDir=1;
+let celX=-99,celY=-99,celTaps=[],shipX=80,millA=0,millBoost=0,flash=0,bolt=null,compT=0,party=0,door=0,duckX=300,duckV=.07,skX=40,skV=.6,nextArrive=300,nextIdea=600,camDir=1;
 const SPOTS=[{x:2,yb:184,a:18},{x:2,yb:196,a:18},{x:34,yb:184,a:18},{x:34,yb:196,a:50},{x:66,yb:184,a:50},{x:66,yb:196,a:50}],spotCar=[null,null,null,null,null,null];
 const LOTMOVE=['up','lane','aisleUp','in','out','aisleDown','lane2','down'];
 const lotBusy=o=>rcars.some(c=>c!==o&&LOTMOVE.includes(c.state));
@@ -79,7 +79,7 @@ function sky(ss){
   const dark=1-d;
   if(dark>.3)for(const s of stars){X.globalAlpha=cl((dark-.3)*1.4*(.6+.4*Math.sin(t/30+s.p))*(1-ov),0,1);r(s.x,s.y,1,1,'#fff')}X.globalAlpha=1;
   const{h,s}=ss;let f,sun=h>=s.rise&&h<=s.set;if(sun)f=(h-s.rise)/s.len;else{const nl=24-s.len;f=(((h-s.set)%24+24)%24)/nl}
-  const sx=16+f*448,sy=56-Math.sin(f*PI)*48;X.globalAlpha=1-ov*.85;
+  const sx=16+f*448,sy=56-Math.sin(f*PI)*48;celX=sx;celY=sy;X.globalAlpha=1-ov*.85;
   if(sun){r(sx-3,sy-4,6,8,'#ffe066');r(sx-4,sy-3,8,6,'#ffe066');r(sx-2,sy-3,4,6,'#fff3a8');for(let k=0;k<8;k++){const a=k*PI/4+t/200;r(sx+Math.cos(a)*7,sy+Math.sin(a)*7,1,1,'#ffe066')}}
   else{r(sx-3,sy-4,6,8,'#eef0ff');r(sx-4,sy-3,8,6,'#eef0ff');r(sx-1,sy-4,5,7,K(L(C.nt,C.yt,d)));r(sx-3,sy-1,1,1,'#c9cce0')}
   X.globalAlpha=1;
@@ -373,6 +373,7 @@ function update(){
 /* ---------- klikken ---------- */
 function pos(e){const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
 function hit(mx,my){
+  if(Math.abs(mx-celX)<=11&&Math.abs(my-celY)<=11)return['cel'];
   for(const o of people)if(mx>=o.x-2&&mx<=o.x+8&&my>=o.y-12&&my<=o.y+2)return['p',o];
   for(const o of [...rcars,...dcars])if(mx>=o.x-1&&mx<=o.x+WID[o.ty]+2&&my>=o.yb-10&&my<=o.yb+1)return['c',o];
   if(mx>=106&&mx<=126&&my>=74&&my<=112)return['flag'];
@@ -385,6 +386,7 @@ function hit(mx,my){
 }
 cv.addEventListener('mousemove',e=>{cv.style.cursor=hit(...pos(e))?'pointer':'default'});
 cv.addEventListener('click',e=>{const h=hit(...pos(e));if(!h)return;const[k,o]=h;
+  if(k=='cel'){const now=performance.now();celTaps=celTaps.filter(x=>now-x<1500);celTaps.push(now);for(let i=0;i<8;i++){const a=i/8*2*PI;sparks.push({x:celX,y:celY,vx:Math.cos(a)*.7,vy:Math.sin(a)*.7,life:14,max:14,c:'#fff3b0',g:0,dr:.9})}if(celTaps.length>=3){celTaps=[];startParty()}}
   if(k=='p'){o.wait=Math.max(o.wait,160);say(o,Math.random()<.3?pick(WSHOUT[wName]):pick(SHOUT),170,1)}
   if(k=='c')say({bx:()=>o.x+6,by:()=>o.yb-10},o.ty=='fiets'?'TRING TRING!':o.ty=='trekker'?'TOK TOK TOK':o.ty=='pizza'?'PIZZA!':'TOET!',90);
   if(k=='flag'&&flagA==0){flagA=120;sayBig({bx:()=>117,by:()=>76},lang=='nl'?'ENGLISH, PLEASE!':'NEDERLANDS, GRAAG!','ok',150)}
@@ -422,9 +424,10 @@ function drawFw(){if(fwGlow>.02){X.fillStyle=`rgba(${fwGlowC},${fwGlow*.16})`;X.
   X.globalAlpha=1}
 
 /* ---------- konami-code ---------- */
+function startParty(){if(party>300)return;party=900;for(let i=0;i<5;i++)launch(i*8);people.forEach(o=>{o.wait=180;say(o,pick(['PAASEI!','JIHAA!','FEEST IN DE POLDER!','GG!']),180)})}
 const KON=['ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','a','b'];const kbuf=[];
 document.addEventListener('keydown',e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;kbuf.push(k);if(kbuf.length>KON.length)kbuf.shift();
-  if(kbuf.join()==KON.join()){kbuf.length=0;party=900;for(let i=0;i<5;i++)launch(i*8);people.forEach(o=>{o.wait=180;say(o,pick(['PAASEI!','JIHAA!','FEEST IN DE POLDER!','GG!']),180)})}
+  if(kbuf.join()==KON.join()){kbuf.length=0;startParty()}
 });
 /* ---------- start ---------- */
 nextWeather(true);for(const q in cur)cur[q]=WX[wName][q];if(wName=='sneeuw')cover=.5;
