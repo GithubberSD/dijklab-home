@@ -19,7 +19,7 @@ main{padding:24px 0 0}
 footer{margin-top:48px;background:var(--deep);border-top:4px solid #000;padding:20px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:15px}
 kbd{font:12px "Press Start 2P",monospace;color:var(--ink)}
-.loginbtn{display:flex;align-items:center;font:9px/1 "Press Start 2P",monospace;height:22px;padding:2px 10px 0;background:#ff6b4a;color:#fff;border:2px solid #000;box-shadow:0 2px 0 #000;cursor:pointer;margin-top:-2px}
+.loginbtn{display:flex;align-items:center;font:10px/1 "Press Start 2P",monospace;height:26px;padding:2px 12px 0;background:#ff6b4a;color:#fff;border:2px solid #000;box-shadow:0 2px 0 #000;cursor:pointer}
 .loginbtn:hover{background:#ff8466}.loginbtn:active{transform:translateY(2px);box-shadow:none}
 button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 .toast{position:absolute;right:20px;top:calc(100% + 10px);z-index:5;margin:0;max-width:min(320px,calc(100vw - 40px));background:#fffdf5;color:#1b1b2a;border:3px solid #000;box-shadow:0 4px 0 #000;padding:10px 14px;font:600 16px/1.35 "Pixelify Sans",system-ui,sans-serif}
@@ -41,5 +41,5 @@ dialog input{display:block;width:100%;margin-top:4px;font:16px "Pixelify Sans",s
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .grid button{aspect-ratio:1;font:16px "Press Start 2P",monospace;background:#143b5a;color:var(--ink);border:3px solid #000;cursor:pointer}
 .big{font:400 16px/1.5 "Press Start 2P",monospace;color:#5cff7a;margin:0}
-@media(max-width:520px){.loginbtn{font-size:8px;padding:2px 8px 0}.toast{right:14px}}
+@media(max-width:520px){.loginbtn{font-size:9px;padding:2px 9px 0}.toast{right:14px}}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.run .lgo,.bar span{transition:none}}
