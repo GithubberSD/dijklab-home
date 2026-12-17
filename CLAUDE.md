@@ -8,11 +8,12 @@ De homepage van dijklab.dev: een retro pixelscène van een geheim lab in een dij
 
 - `index.html`: de pagina (header, canvas, korte regel tekst, footer).
 - `style.css`: opmaak van de pagina.
+- `login.js`: de nep-loginknop met grappen; meldt elke klik met het event `dijklab:login`, waar de scène op reageert.
 - `scene.js`: de hele scène. Interne resolutie 480×256, alles getekend met `fillRect` en een eigen 3×5-pixelfont (`F`). Alleen tekens uit dat font werken in tekstballonnen (A–Z, 0–9 en een paar leestekens).
 
 ## Afspraken met de eigenaar
 
-- Geen knoppen op de pagina. Alles animeert vanzelf; klikken op dingen in de scène mag wel.
+- Geen knoppen op de pagina. Alles animeert vanzelf; klikken op dingen in de scène mag wel. Enige uitzondering (op verzoek van de eigenaar): de nep-loginknop rechtsboven (`login.js`). Die logt nooit in, verstuurt en bewaart niets, en geeft alleen grappen (toasts, wegrennende knop, typfouten, absurde wachtwoordeisen, eindeloos laden, captcha). Nieuwe grappen krijgen een NL- en EN-tekst.
 - Het lab staat centraal. Wat er in het lab gebeurt is geheim: geen app-namen, app-gebouwen of links naar apps in de scène. Ideeën die oppoppen blijven vaag en cryptisch.
 - Geen enkele verwijzing naar de eigenaar als persoon.
 - Dagdelen volgen de echte tijd, het weer wisselt meerdere keren per uur en past bij het seizoen.

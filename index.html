@@ -18,7 +18,14 @@
     <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect width="16" height="16" fill="#0a2236"/><rect y="5" width="16" height="3" fill="#2b86c9"/><rect y="8" width="16" height="2" fill="#3b3d4a"/><rect y="10" width="16" height="6" fill="#4f9e43"/><rect x="3" y="11" width="10" height="5" fill="#a7adb5"/><rect x="4" y="12" width="2" height="2" fill="#5ff7ff"/><rect x="10" y="12" width="2" height="2" fill="#ffe08a"/><rect x="7" y="13" width="2" height="3" fill="#3d5f88"/></svg>
     <span>dijk<b>lab</b>.dev</span>
   </span>
+  <button id="loginBtn" class="loginbtn" type="button" data-en="Log in">Inloggen</button>
+  <p id="toast" class="toast" role="status" hidden></p>
 </div></header>
+<dialog id="login" aria-labelledby="loginTitle">
+  <button class="lclose" type="button" aria-label="Sluiten">×</button>
+  <h2 id="loginTitle">Inloggen</h2>
+  <div class="lbody"></div>
+</dialog>
 
 <main><div class="wrap">
   <div class="stage">
@@ -36,5 +43,6 @@
 </div></footer>
 
 <script src="scene.js"></script>
+<script src="login.js"></script>
 </body>
 </html>
