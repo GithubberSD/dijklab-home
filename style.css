@@ -46,5 +46,6 @@ dialog input{display:block;width:100%;margin-top:4px;font:16px "Pixelify Sans",s
 @media(max-width:520px){.loginbtn{font-size:9px;padding:2px 9px 0}.toast{right:14px}}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.run .lgo,.bar span{transition:none}}
 
-.psst-tap{display:none}
-@media(hover:none) and (pointer:coarse){.psst-key{display:none}.psst-tap{display:inline}}
+.psst-tap{display:none;align-items:center;gap:8px}
+.psst-tap .ico{width:18px;height:18px;image-rendering:pixelated}
+@media(hover:none) and (pointer:coarse){.psst-key{display:none}.psst-tap{display:inline-flex}}
