@@ -422,9 +422,9 @@ function drawFw(){if(fwGlow>.02){X.fillStyle=`rgba(${fwGlowC},${fwGlow*.16})`;X.
   X.globalAlpha=1}
 
 /* ---------- konami-code ---------- */
-const KON=['ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','a','b'];let ki=0;
-document.addEventListener('keydown',e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;ki=k==KON[ki]?ki+1:(k==KON[0]?1:0);
-  if(ki==KON.length){ki=0;party=900;for(let i=0;i<5;i++)launch(i*8);people.forEach(o=>{o.wait=180;say(o,pick(['PAASEI!','JIHAA!','FEEST IN DE POLDER!','GG!']),180)});return}
+const KON=['ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','a','b'];const kbuf=[];
+document.addEventListener('keydown',e=>{const k=e.key.length==1?e.key.toLowerCase():e.key;kbuf.push(k);if(kbuf.length>KON.length)kbuf.shift();
+  if(kbuf.join()==KON.join()){kbuf.length=0;party=900;for(let i=0;i<5;i++)launch(i*8);people.forEach(o=>{o.wait=180;say(o,pick(['PAASEI!','JIHAA!','FEEST IN DE POLDER!','GG!']),180)})}
 });
 /* ---------- start ---------- */
 nextWeather(true);for(const q in cur)cur[q]=WX[wName][q];if(wName=='sneeuw')cover=.5;

@@ -23,3 +23,6 @@ De homepage van dijklab.dev: een retro pixelscène van een geheim lab in een dij
 - De pagina moet goed werken op mobiel (daar zoomt de scène in op het lab en kun je opzij vegen).
 - Werkwijze: leg eerst een plan voor, en maak bij nieuwe schermen of grote wijzigingen eerst een mockup. Bouw pas na akkoord.
 - Communiceer in het Nederlands.
+
+## Cache
+GitHub Pages laat browsers bestanden ~10 minuten cachen. Verhoog bij elke wijziging aan `style.css`, `scene.js` of `login.js` het `?v=`-nummer in `index.html`, anders draaien bezoekers nog de oude versie.
